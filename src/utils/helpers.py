@@ -5,7 +5,7 @@ import langid
 import yaml
 
 from src.logging.logging_config import logging
-from src.publish.prep.tech_cat import TechCat
+from src.publish.prep.values import TechCat
 
 logger = logging.getLogger(__name__)
 
