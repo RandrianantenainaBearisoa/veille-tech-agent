@@ -68,7 +68,8 @@ def add_sub_title(draw, sub_title: str):
     return False
 
 
-def wrap_text(draw, text, font, max_width) -> str | None:
+def wrap_text(draw, text: str, font, max_width) -> str | None:
+    text = text.replace("\n", " ")
     words = text.split(" ")
     lines, current = [], ""
     try:
@@ -90,12 +91,14 @@ def wrap_text(draw, text, font, max_width) -> str | None:
 def add_paragraph(draw, paragraph: str):
     font = ImageFont.truetype(FONT_PATH, size=18)
     wrapped_text = wrap_text(draw, paragraph, font, 800)
-    if wrap_text is not None:
+    if wrapped_text is not None:
         draw.multiline_text(
             (120, 400),
-            wrapped_text,
+            str(wrapped_text),
             font=font,
             fill=(255, 255, 255),
-            spacing=6,  # espace entre les lignes (px)
-            align="justify",  # "left" | "center" | "right" | "justify"
+            spacing=6,
+            align="justify",
         )
+        return True
+    return False

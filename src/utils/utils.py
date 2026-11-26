@@ -13,3 +13,7 @@ def generate_random_str(length: int = 12) -> str:
     alphabet = string.ascii_letters + string.digits
     random_string = "".join(random.choices(alphabet, k=length))
     return random_string
+
+
+def get_random_int_list(min: int, max: int, list_len: int):
+    return [random.randint(min, max) for _ in range(list_len)]
