@@ -79,5 +79,12 @@ class Post(PostBase, TimeStampsBase, table=True):
 
 
 class AdminDevice(TimeStampsBase, table=True):
+    name: str = Field(default="")
+    model: str = Field(default="")
+    os: str = Field(default="")
+    os_version: str = Field(default="")
+    android_sdk_version: str = Field(default="")
+    platform: str = Field(default="mobile")
+    manufacturer: str = Field(default="")
+    isVirtual: bool = Field(default=False)
     fcm_token: str = Field(unique=True)
-    platform: str | None = Field(default=None)
