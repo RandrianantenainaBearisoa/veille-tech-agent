@@ -79,6 +79,7 @@ class Post(PostBase, TimeStampsBase, table=True):
 
 
 class AdminDevice(TimeStampsBase, table=True):
+    identifier: str = Field(unique=True)
     name: str = Field(default="")
     model: str = Field(default="")
     os: str = Field(default="")
