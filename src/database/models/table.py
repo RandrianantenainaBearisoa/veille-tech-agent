@@ -35,6 +35,9 @@ class PostBase(SQLModel):
     icon_suggestions: list[str] | None = Field(default=None, sa_type=JSON)
     content: str = Field(max_length=1000)
     source: str = Field(max_length=3000)
+    status: bool | None = Field(
+        default=None
+    )  # Status : true (valid for publication) false (invalid for publication) none (pending)
 
 
 class PostPrompt(SQLModel):
