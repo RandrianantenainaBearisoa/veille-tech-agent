@@ -29,6 +29,7 @@ select
   insert,
 update,
 delete on public.admindevice to authenticated;
+grant usage, select on sequence public.admindevice_id_seq to authenticated;
 """
 
 policies_publication = f"""
