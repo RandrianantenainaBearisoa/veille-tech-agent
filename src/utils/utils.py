@@ -5,8 +5,8 @@ from zoneinfo import ZoneInfo
 
 
 def get_now_datetime() -> datetime | None:
-    local_tz = ZoneInfo("localtime")
-    return datetime.now(local_tz)
+    utc_tz = ZoneInfo("UTC")
+    return datetime.now(utc_tz)
 
 
 def generate_random_str(length: int = 12) -> str:

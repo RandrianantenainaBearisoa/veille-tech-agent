@@ -8,14 +8,23 @@ from src.utils.utils import get_now_datetime
 
 class TimeStampsBase(SQLModel):
     id: int | None = Field(default=None, primary_key=True)
-    created_at: datetime = Field(default_factory=get_now_datetime)
+    created_at: datetime = Field(
+        default_factory=get_now_datetime,
+        sa_type=TIMESTAMP(timezone=True),
+        nullable=False,
+        sa_column_kwargs={
+            "server_default": text("CURRENT_TIMESTAMP"),
+        },
+    )
     updated_at: datetime = Field(
         default_factory=get_now_datetime,
         sa_type=TIMESTAMP(timezone=True),
         nullable=False,
         sa_column_kwargs={
             "server_default": text("CURRENT_TIMESTAMP"),
-            "server_onupdate": text("CURRENT_TIMESTAMP"),
+            "onupdate": text(
+                "CURRENT_TIMESTAMP"
+            ),
         },
     )
 
