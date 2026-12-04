@@ -22,9 +22,7 @@ class TimeStampsBase(SQLModel):
         nullable=False,
         sa_column_kwargs={
             "server_default": text("CURRENT_TIMESTAMP"),
-            "onupdate": text(
-                "CURRENT_TIMESTAMP"
-            ),
+            "onupdate": text("CURRENT_TIMESTAMP"),
         },
     )
 
@@ -47,6 +45,11 @@ class PostBase(SQLModel):
     status: bool | None = Field(
         default=None
     )  # Status : true (valid for publication) false (invalid for publication) none (pending)
+    visual_name: str | None = Field(
+        default=None,
+        max_length=15,
+        description="Name of the related image in the bucket. None if there's no related image",
+    )
 
 
 class PostPrompt(SQLModel):
@@ -76,6 +79,7 @@ class Publication(TimeStampsBase, table=True):
     status: bool | None = Field(
         default=None
     )  # None = pending | False = publication not posted / rejected | True = posted
+    visuals_status: bool = Field(default=False) # True: visuals generated
     posted_at: datetime | None = Field(default=None)
     posts: list[Post] | None = Relationship(back_populates="publication")
 

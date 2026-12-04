@@ -1,3 +1,5 @@
+from typing import TypedDict
+
 from PIL import Image, ImageDraw
 
 from src.database.models.table import Post, Publication
@@ -108,14 +110,20 @@ def make_a_visual(
     )
 
 
-def make_visuals(pub: Publication) -> list[Image.Image]:
-    img_list = []
+class PostVisual(TypedDict):
+    post: Post
+    visual: Image.Image | None
+
+
+def make_visuals(pub: Publication) -> list[PostVisual]:
+    post_images: list[PostVisual] = []
     previous_deco: list[Image.Image] = []
     post_list = pub.posts
     if post_list is not None and len(post_list) > 0:
         for post in post_list:
             img, is_im_valid = make_a_visual(post, previous_deco)
-            if is_im_valid:
-                img_list.append(img)
-        return img_list
+            post_images.append(
+                PostVisual(post=post, visual=img if is_im_valid else None)
+            )
+        return post_images
     return []
