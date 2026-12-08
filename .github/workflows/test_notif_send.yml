@@ -18,4 +18,10 @@ jobs:
       - name: Send notif
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_SERVICE: ${{ secrets.DB_SERVICE }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_AUTH_UID: ${{ secrets.DB_AUTH_UID }}
         run: uv run python test_notif.py
