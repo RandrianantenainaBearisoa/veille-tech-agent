@@ -1,6 +1,10 @@
 import logging
+from pathlib import Path
 
 from src.utils.utils import generate_random_str, get_now_datetime
+
+Path("logs/error").mkdir(parents=True, exist_ok=True)
+Path("logs/debug").mkdir(parents=True, exist_ok=True)
 
 now_datetime = get_now_datetime()
 
