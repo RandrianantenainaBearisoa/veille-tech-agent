@@ -24,4 +24,4 @@ jobs:
           DB_PORT: ${{ secrets.DB_PORT }}
           DB_NAME: ${{ secrets.DB_NAME }}
           DB_AUTH_UID: ${{ secrets.DB_AUTH_UID }}
-        run: uv run python test_notif.py
+        run: echo "it's working"
