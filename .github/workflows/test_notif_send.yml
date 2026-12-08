@@ -6,22 +6,22 @@ jobs:
   run-task:
     runs-on: ubuntu-latest
     steps:
-      - name: Repo checkout
-        uses: actions/checkout@v4
+      # - name: Repo checkout
+      #   uses: actions/checkout@v4
 
-      - name: Install UV
-        uses: astral-sh/setup-uv@v4
+      # - name: Install UV
+      #   uses: astral-sh/setup-uv@v4
 
-      - name: install dependencies
-        run: uv sync --frozen
+      # - name: install dependencies
+      #   run: uv sync --frozen
 
-      - name: Send notif
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          DB_USERNAME: ${{ secrets.DB_USERNAME }}
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          DB_SERVICE: ${{ secrets.DB_SERVICE }}
-          DB_PORT: ${{ secrets.DB_PORT }}
-          DB_NAME: ${{ secrets.DB_NAME }}
-          DB_AUTH_UID: ${{ secrets.DB_AUTH_UID }}
+      - name: Execute test
+        # env:
+        #   FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        #   DB_USERNAME: ${{ secrets.DB_USERNAME }}
+        #   DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        #   DB_SERVICE: ${{ secrets.DB_SERVICE }}
+        #   DB_PORT: ${{ secrets.DB_PORT }}
+        #   DB_NAME: ${{ secrets.DB_NAME }}
+        #   DB_AUTH_UID: ${{ secrets.DB_AUTH_UID }}
         run: echo "it's working"
