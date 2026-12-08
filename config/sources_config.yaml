@@ -50,3 +50,11 @@ rss_categories:
   Cybersec: "Cybersécurité"
   DevOps: "Cloud, DevOps & Systèmes"
   IoT: "IoT & Matériel"
+# these rss categories keys must correspond to a key in rss_categories_colors
+rss_categories_colors:
+  AI: [0, 229, 255]
+  WebDev: [16, 185, 129]
+  Software: [139, 92, 246]
+  Cybersec: [239, 68, 68]
+  DevOps: [245, 158, 11]
+  IoT: [132, 204, 22]

@@ -219,3 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 supabase config.sql
+
+# firebase private keys
+veille-tech-agent-firebase-adminsdk-fbsvc-6a2e3cb326.json

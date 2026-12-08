@@ -6,6 +6,7 @@ from src.utils import helpers as helpers_module
 from src.utils.helpers import (
     get_feed_topics,
     get_rss_categories,
+    get_rss_categories_with_color,
     lang_validator,
     read_yaml,
 )
@@ -131,3 +132,44 @@ def test_lang_validator_fail(monkeypatch):
     result = lang_validator("toto")
     expected_result = False
     assert result == expected_result
+
+
+def test_get_rss_categories_with_color(monkeypatch):
+    def mock_read_yaml(filepath):
+        return {
+            "rss_categories": {
+                "AI": "IA & Data",
+                "WebDev": "Développement Web",
+                "Software": "Logiciel & Architecture",
+            },
+            "rss_categories_colors": {
+                "AI": [0, 229, 255],
+                "WebDev": [16, 185, 129],
+                "Software": [139, 92, 246],
+            },
+        }
+
+    monkeypatch.setattr(helpers_module, "read_yaml", mock_read_yaml)
+
+    result = get_rss_categories_with_color()
+
+    expected_result = {
+        "AI": {
+            "name": "IA & Data",
+            "color": (0, 229, 255),
+        },
+        "WebDev": {
+            "name": "Développement Web",
+            "color": (16, 185, 129),
+        },
+        "Software": {
+            "name": "Logiciel & Architecture",
+            "color": (139, 92, 246),
+        },
+    }
+
+    assert result == expected_result
+
+
+def test_get_rss_categories_with_color_fail(monkeypatch):
+    pass
