@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from pydantic import computed_field
 from sqlalchemy import JSON
 from sqlmodel import TIMESTAMP, Field, Relationship, SQLModel, text
 
@@ -52,6 +53,10 @@ class PostBase(SQLModel):
     )
 
 
+class PostPublic(PostBase):
+    pass
+
+
 class PostPrompt(SQLModel):
     title: str = Field(max_length=34)
     subtitle: str = Field(max_length=90)
@@ -79,9 +84,23 @@ class Publication(TimeStampsBase, table=True):
     status: bool | None = Field(
         default=None
     )  # None = pending | False = publication not posted / rejected | True = posted
-    visuals_status: bool = Field(default=False) # True: visuals generated
+    visuals_status: bool = Field(default=False)  # True: visuals generated
     posted_at: datetime | None = Field(default=None)
     posts: list[Post] | None = Relationship(back_populates="publication")
+
+
+class PublicationPublic(SQLModel):
+    id: int
+    accroche: str
+    status: bool | None
+    visuals_status: bool
+    posted_at: datetime | None
+    posts: list[PostPublic]
+
+    @computed_field
+    @property
+    def validated_posts(self) -> list[PostPublic]:
+        return [p for p in self.posts if p.status == True]
 
 
 class Post(PostBase, TimeStampsBase, table=True):

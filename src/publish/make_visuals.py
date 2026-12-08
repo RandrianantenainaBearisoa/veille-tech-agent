@@ -3,7 +3,7 @@ from typing import TypedDict
 from PIL import Image, ImageDraw
 
 from src.database.models.table import Post, Publication
-from src.publish.prep.add_badges import add_category, add_date_on_top
+from src.publish.prep.add_badges import add_category
 from src.publish.prep.add_content import add_actu_title, add_paragraph, add_sub_title
 from src.publish.prep.add_decos import add_decorations, get_icons
 from src.publish.prep.values import TEMPLATE_PATH
@@ -75,7 +75,7 @@ def make_a_visual(
 
     draw = ImageDraw.Draw(im)
 
-    is_date_added = add_date_on_top(draw)
+    # is_date_added = add_date_on_top(draw)
     is_title_added = add_actu_title(draw, post.title)
     is_sub_title_added = add_sub_title(draw, post.subtitle)
     is_paragraph_added = add_paragraph(draw, post.content)
@@ -102,11 +102,7 @@ def make_a_visual(
 
     return (
         im,
-        is_date_added
-        and is_title_added
-        and is_sub_title_added
-        and is_paragraph_added
-        and are_cats_valid,
+        is_title_added and is_sub_title_added and is_paragraph_added and are_cats_valid,
     )
 
 

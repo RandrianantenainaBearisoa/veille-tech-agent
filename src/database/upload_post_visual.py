@@ -1,7 +1,9 @@
+import io
 import mimetypes
 from pathlib import Path
 
 from botocore.client import BaseClient
+from PIL import Image
 from sqlmodel import Session
 
 from src.agent.node.item_filter import get_last_publication
@@ -53,6 +55,22 @@ def upload_post_visual(post_visu: PostVisual, s3_client: BaseClient, session: Se
         logger.exception(
             f"An error occured while trying to upload a visual for: id={post_visu['post'].id}, title:'{post_visu['post'].title}'"
         )
+
+
+def open_image_from_s3(
+    s3_client: BaseClient,
+    bucket: str,
+    object_key: str,
+) -> Image.Image | None:
+    try:
+        response = s3_client.get_object(Bucket=bucket, Key=object_key)
+        image_bytes = response["Body"].read()
+        buffer = io.BytesIO(image_bytes)
+        with Image.open(buffer) as img:
+            img.load()
+            return img.copy()
+    except Exception:
+        logger.exception("Error when trying to open image from supabase S3")
 
 
 def make_n_upload_visuals_for_the_latest_publication():
