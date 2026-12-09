@@ -28,7 +28,7 @@ is_pub_ok = run_content_publisher()
 
 if is_pub_ok:
     title = "Les contenus validés ont été publiés sur Linkedin"
-    body = "Succès de la phase de publication, va sur Linkedin."
+    body = "Succès de la phase de publication, vas sur Linkedin."
 
 firebase_init_app()
 send_notification_to_admin(title, body)
