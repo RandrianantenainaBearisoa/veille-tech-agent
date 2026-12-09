@@ -38,4 +38,3 @@ jobs:
           PUB_ID: ${{ inputs.publication_id }}
         run: |
           uv run python run_content_publisher.py "$PUB_ID"
-          echo "$PUB_ID"
