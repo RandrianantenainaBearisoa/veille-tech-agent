@@ -36,4 +36,6 @@ jobs:
           SUPABASE_S3_SECRET_KEY: ${{ secrets.SUPABASE_S3_SECRET_KEY }}
           SUPABASE_S3_BUCKET_NAME: ${{ secrets.SUPABASE_S3_BUCKET_NAME }}
           PUB_ID: ${{ inputs.publication_id }}
-        run: uv run python run_content_publisher.py "$PUB_ID"
+        run: |
+          uv run python run_content_publisher.py "$PUB_ID"
+          echo "$PUB_ID"
