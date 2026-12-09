@@ -1,4 +1,4 @@
-name: Run content Creator Agent
+name: Run content Publisher
 on:
   workflow_dispatch:
     inputs:
