@@ -82,6 +82,10 @@ def make_n_upload_visuals_for_the_latest_publication():
                 s3_client = create_supabase_s3_client()
                 for item in post_with_visuals:
                     upload_post_visual(item, s3_client, session)
+                pub.visuals_status = True
+                session.add(pub)
+                session.commit()
+                session.refresh(pub)
     except Exception:
         logger.exception(
             "Error when trying to make and upload the visuals for the posts"
