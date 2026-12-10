@@ -1,3 +1,4 @@
+import random
 from pathlib import Path
 
 from PIL.Image import Image
@@ -12,6 +13,8 @@ from src.database.upload_post_visual import (
 from src.logging.logging_config import logging
 from src.publish.add_date import add_date_to_visual
 from src.publish.images_to_pdf import pil_images_to_pdf
+from src.publish.prep.add_badges import get_date_to_show
+from src.utils.utils import get_now_datetime_utc_3
 
 logger = logging.getLogger(__name__)
 
@@ -44,30 +47,129 @@ def get_publication(publication_id: int) -> PublicationPublic | None:
         logger.exception("Error when trying to fetch the publication.")
 
 
-def make_pdf_file(publication_id: int, pdf_path: Path) -> bool:
+def make_pdf_file(pub: PublicationPublic, pdf_path: Path) -> bool:
     try:
-        pub = get_publication(publication_id)
         if pub is not None and pub.validated_posts is not None:
             image_list = get_visuals(pub.validated_posts)
             pil_images_to_pdf(image_list, pdf_path)
             return True
     except Exception:
         logger.exception(
-            f"Error when trying Make the pdf file from the post for publication: {publication_id}"
+            "Error when trying Make the pdf file from the post for publication."
         )
     return False
 
 
-def post_on_linkedin():
+def get_hashtags():
+    technology = [
+        "#Technology",
+        "#Innovation",
+        "#TechTrends",
+    ]
+    ia_data = [
+        "#ArtificialIntelligence",
+        "#MachineLearning",
+        "#DataScience",
+        "#GenerativeAI",
+    ]
+    veille = [
+        "#VeilleTechnologique",
+        "#VeilleStrategique",
+        "#TechNews",
+        "#TechWatch",
+    ]
+
+    index_1, index_2, index_3 = (
+        random.randint(0, 2),
+        random.randint(0, 3),
+        random.randint(0, 3),
+    )
+
+    hashtags = [technology[index_1], ia_data[index_2], veille[index_3]]
+    random.shuffle(hashtags)
+    return hashtags
+
+
+def make_post_caption(pub: PublicationPublic):
+    utc_3_date = get_date_to_show()
+    hashtags = get_hashtags()
+    pub_date = (
+        f"du {utc_3_date.replace(' - ', '/')}" if utc_3_date != "" else "d'aujourd'hui"
+    )
+    caption = (
+        f"{pub.accroche} {pub_date}\n(Sources en commentaire)\n{' '.join(hashtags)}"
+    )
+    return caption
+
+
+def make_post_comment(pub: PublicationPublic):
+    posts = pub.validated_posts
+    if posts is not None:
+        comment = "Sources:"
+        for post in posts:
+            comment = f"{comment}\n- {post.title}({post.source})"
+        return comment
+
+
+def post_on_linkedin(pdf_to_post: Path, caption: str, first_comment: str) -> bool:
+    return False  # True if everything is OK
+
+
+def update_publication_on_db(publication_id: int, is_posted: bool, caption: str = ""):
+    try:
+        with get_session() as session:
+            statement = select(Publication).where(Publication.id == publication_id)
+            publication = session.exec(statement=statement).first()
+            if publication:
+                if is_posted:
+                    publication.accroche = caption
+                    publication.status = True
+                    publication.posted_at = get_now_datetime_utc_3()
+                else:
+                    publication.status = False
+                    publication.posted_at = get_now_datetime_utc_3()
+                session.add(publication)
+                session.commit()
+    except Exception:
+        logger.exception(
+            "Error when trying Update the publication after it's posting on linkedin"
+        )
+
+
+def prepare_the_publication(pub: PublicationPublic):
+    pdf_path = Path("content_to_post.pdf")
+
+    is_pdf_ready = make_pdf_file(pub, pdf_path)
+    caption = make_post_caption(pub)
+    comment = make_post_comment(pub)
+
+    if not is_pdf_ready:
+        pdf_path = None
+
+    return pdf_path, caption, comment
+
+
+class PublishException(Exception):
     pass
 
 
 def publish_the_pdf_on_linkedin(publication_id: int):
-    pdf_path = Path("content_to_post.pdf")
-    is_pdf_ready = make_pdf_file(publication_id, pdf_path)
-    if is_pdf_ready:
-        print("Ready for post in linkedin")
-        post_on_linkedin()
+    pub = get_publication(publication_id)
+
+    if pub is not None:
+        if len(pub.validated_posts) > 0:
+            pdf_path, caption, comment = prepare_the_publication(pub)
+            if pdf_path is not None and comment is not None:
+                is_publication_posted = post_on_linkedin(pdf_path, caption, comment)
+                if is_publication_posted:
+                    update_publication_on_db(publication_id, True, caption)
+                else:
+                    raise PublishException(
+                        "Something went wrong when trying to publish the content."
+                    )
+        else:
+            update_publication_on_db(publication_id, False)
     else:
-        # error
-        print("Error")
+        raise PublishException(
+            f"This Publication with the id : {publication_id} does not exist on Database."
+        )
