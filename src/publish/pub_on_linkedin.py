@@ -13,6 +13,12 @@ from src.database.upload_post_visual import (
 from src.logging.logging_config import logging
 from src.publish.add_date import add_date_to_visual
 from src.publish.images_to_pdf import pil_images_to_pdf
+from src.publish.linked_in_post import (
+    delete_post,
+    post_comment,
+    publish_post,
+    upload_pdf,
+)
 from src.publish.prep.add_badges import get_date_to_show
 from src.utils.utils import get_now_datetime_utc_3
 
@@ -111,8 +117,17 @@ def make_post_comment(pub: PublicationPublic):
         return comment
 
 
-def post_on_linkedin(pdf_to_post: Path, caption: str, first_comment: str) -> bool:
-    return False  # True if everything is OK
+def post_on_linkedin(pdf_to_post: str, caption: str, first_comment: str) -> bool:
+    try:
+        doc_urn = upload_pdf(pdf_to_post)
+        post_urn = publish_post(caption, doc_urn)
+        post_comment(first_comment, post_urn)
+        input()
+        delete_post(post_urn)
+        return True
+    except Exception:
+        logger.exception("Error when trying To post on linkedin.")
+    return False
 
 
 def update_publication_on_db(publication_id: int, is_posted: bool, caption: str = ""):
@@ -137,16 +152,17 @@ def update_publication_on_db(publication_id: int, is_posted: bool, caption: str 
 
 
 def prepare_the_publication(pub: PublicationPublic):
-    pdf_path = Path("content_to_post.pdf")
+    pdf_name = "content_to_post.pdf"
+    pdf_path = Path(pdf_name)
 
     is_pdf_ready = make_pdf_file(pub, pdf_path)
     caption = make_post_caption(pub)
     comment = make_post_comment(pub)
 
     if not is_pdf_ready:
-        pdf_path = None
+        pdf_name = None
 
-    return pdf_path, caption, comment
+    return pdf_name, caption, comment
 
 
 class PublishException(Exception):
@@ -158,9 +174,9 @@ def publish_the_pdf_on_linkedin(publication_id: int):
 
     if pub is not None:
         if len(pub.validated_posts) > 0:
-            pdf_path, caption, comment = prepare_the_publication(pub)
-            if pdf_path is not None and comment is not None:
-                is_publication_posted = post_on_linkedin(pdf_path, caption, comment)
+            pdf_name, caption, comment = prepare_the_publication(pub)
+            if pdf_name is not None and comment is not None:
+                is_publication_posted = post_on_linkedin(pdf_name, caption, comment)
                 if is_publication_posted:
                     update_publication_on_db(publication_id, True, caption)
                 else:
