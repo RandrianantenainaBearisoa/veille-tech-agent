@@ -14,7 +14,7 @@ from src.logging.logging_config import logging
 from src.publish.add_date import add_date_to_visual
 from src.publish.images_to_pdf import pil_images_to_pdf
 from src.publish.linked_in_post import (
-    delete_post,
+    # delete_post,
     post_comment,
     publish_post,
     upload_pdf,
@@ -98,13 +98,14 @@ def get_hashtags():
 
 def make_post_caption(pub: PublicationPublic):
     utc_3_date = get_date_to_show()
-    hashtags = get_hashtags()
+    # hashtags = get_hashtags()
     pub_date = (
         f"du {utc_3_date.replace(' - ', '/')}" if utc_3_date != "" else "d'aujourd'hui"
     )
-    caption = str(
-        f"{pub.accroche} {pub_date}\n(Sources en commentaire)\n{' '.join(hashtags)}"
-    )
+    # caption = (
+    #     f"{pub.accroche} {pub_date}\n(Sources en commentaire)\n{' '.join(hashtags)}"
+    # )
+    caption = f"{pub.accroche} {pub_date} (Sources en commentaire)"
     return caption
 
 
@@ -123,8 +124,8 @@ def post_on_linkedin(pdf_to_post: str, caption: str, first_comment: str) -> bool
         doc_urn = upload_pdf(pdf_to_post)
         post_urn = publish_post(caption, doc_urn, doc_title)
         post_comment(first_comment, post_urn)
-        input()
-        delete_post(post_urn)
+        # input()
+        # delete_post(post_urn)
         return True
     except Exception:
         logger.exception("Error when trying To post on linkedin.")
