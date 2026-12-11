@@ -35,6 +35,10 @@ jobs:
           SUPABASE_S3_ACCESS_KEY_ID: ${{ secrets.SUPABASE_S3_ACCESS_KEY_ID }}
           SUPABASE_S3_SECRET_KEY: ${{ secrets.SUPABASE_S3_SECRET_KEY }}
           SUPABASE_S3_BUCKET_NAME: ${{ secrets.SUPABASE_S3_BUCKET_NAME }}
+          LINKEDIN_API_BASE: ${{ secrets.LINKEDIN_API_BASE }}
+          LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
           PUB_ID: ${{ inputs.publication_id }}
         run: |
           uv run python run_content_publisher.py "$PUB_ID"
