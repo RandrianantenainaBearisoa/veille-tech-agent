@@ -102,7 +102,7 @@ def make_post_caption(pub: PublicationPublic):
     pub_date = (
         f"du {utc_3_date.replace(' - ', '/')}" if utc_3_date != "" else "d'aujourd'hui"
     )
-    caption = (
+    caption = str(
         f"{pub.accroche} {pub_date}\n(Sources en commentaire)\n{' '.join(hashtags)}"
     )
     return caption
@@ -119,8 +119,9 @@ def make_post_comment(pub: PublicationPublic):
 
 def post_on_linkedin(pdf_to_post: str, caption: str, first_comment: str) -> bool:
     try:
+        doc_title = f"veille_tech_{get_date_to_show().replace(' - ', '_')}.pdf"
         doc_urn = upload_pdf(pdf_to_post)
-        post_urn = publish_post(caption, doc_urn)
+        post_urn = publish_post(caption, doc_urn, doc_title)
         post_comment(first_comment, post_urn)
         input()
         delete_post(post_urn)
@@ -135,7 +136,7 @@ def update_publication_on_db(publication_id: int, is_posted: bool, caption: str 
         with get_session() as session:
             statement = select(Publication).where(Publication.id == publication_id)
             publication = session.exec(statement=statement).first()
-            if publication:
+            if publication is not None:
                 if is_posted:
                     publication.accroche = caption
                     publication.status = True
