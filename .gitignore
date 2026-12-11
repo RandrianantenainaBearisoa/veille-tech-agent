@@ -222,3 +222,7 @@ supabase config.sql
 
 # firebase private keys
 veille-tech-agent-firebase-adminsdk-fbsvc-6a2e3cb326.json
+
+# credentials for Linkedin
+get_user_urn.sh
+linkedin_access_token.json
