@@ -3,7 +3,7 @@ from PIL import ImageFont
 
 from src.logging.logging_config import logging
 from src.publish.prep.values import FONT_PATH, TechCat
-from src.utils.utils import get_now_datetime
+from src.utils.utils import get_now_datetime_utc_3
 
 logger = logging.getLogger(__name__)
 
@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 def get_date_to_show() -> str:
     try:
         today = ""
-        now_datetime = get_now_datetime()
+        now_datetime = get_now_datetime_utc_3()
         if now_datetime is not None:
             today_date = now_datetime.date()
             today = today_date.strftime("%d - %m - %Y")

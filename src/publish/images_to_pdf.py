@@ -13,9 +13,17 @@ def pil_images_to_pdf(images: list[Image.Image], output_pdf: Path) -> None:
             raise ValueError("Image list is empty.")
 
         pages: list[Image.Image] = []
+        resolutions: list[float] = []
 
         for img in images:
             img.load()
+
+            # Conserve le DPI d'origine si présent, sinon 300 DPI
+            dpi = img.info.get("dpi")
+            if isinstance(dpi, (tuple, list)) and dpi:
+                resolutions.append(float(dpi[0]))
+            else:
+                resolutions.append(300.0)
 
             if img.mode in ("RGBA", "LA", "P"):
                 rgba = img.convert("RGBA")
@@ -34,7 +42,9 @@ def pil_images_to_pdf(images: list[Image.Image], output_pdf: Path) -> None:
             format="PDF",
             save_all=True,
             append_images=rest_pages,
-            resolution=150.0,
+            resolution=resolutions[0],
+            quality=95,
+            subsampling=0,  # Évite le sous-échantillonnage chroma qui floute les textes/bords nets
         )
     except Exception:
         logger.exception("An error occured while trying to Convert Images to pdf.")
