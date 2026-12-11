@@ -42,7 +42,7 @@ def add_sub_title(draw, sub_title: str):
     position = (100, 360)
     color = (77, 185, 195)
     try:
-        font = ImageFont.truetype(FONT_PATH, size=18)
+        font = ImageFont.truetype(FONT_PATH, size=20)
 
         # 1. Measure text to size the background
         bbox = draw.textbbox(position, sub_title, font=font)
@@ -89,7 +89,7 @@ def wrap_text(draw, text: str, font, max_width) -> str | None:
 
 
 def add_paragraph(draw, paragraph: str):
-    font = ImageFont.truetype(FONT_PATH, size=18)
+    font = ImageFont.truetype(FONT_PATH, size=22)
     wrapped_text = wrap_text(draw, paragraph, font, 800)
     if wrapped_text is not None:
         draw.multiline_text(
