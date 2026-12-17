@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+
 from src.agent.content_creator_agent import content_creator_graph
 from src.agent.state.actu_poster_state import ActuPosterState
 from src.data.extract.extract_from_feeds import get_feeds, get_feeds_data
@@ -7,6 +9,8 @@ from src.database.upload_post_visual import (
 from src.logging.logging_config import logging
 from src.notification.notify import firebase_init_app, send_notification_to_admin
 from src.utils.utils import generate_random_str
+
+load_dotenv()
 
 logger = logging.getLogger(__name__)
 
