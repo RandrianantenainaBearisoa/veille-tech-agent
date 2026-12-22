@@ -150,7 +150,8 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
+.env*
+!.env.example
 .envrc
 .venv
 env/
@@ -226,3 +227,4 @@ veille-tech-agent-firebase-adminsdk-fbsvc-6a2e3cb326.json
 # credentials for Linkedin
 get_user_urn.sh
 linkedin_access_token.json
+
