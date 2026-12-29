@@ -43,3 +43,7 @@ gemini_3_5_flash_lite = ChatGoogleGenerativeAI(
 )
 
 LLM = gemini_3_5_flash_lite.with_fallbacks([gemini_3_6_flash, gemini_3_8_flash])
+
+LLM_reversed = gemini_3_8_flash.with_fallbacks(
+    [gemini_3_6_flash, gemini_3_5_flash_lite]
+)
