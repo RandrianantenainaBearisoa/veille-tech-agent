@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sqlmodel import Session, select
 
 from src.agent.state.actu_poster_state import ActuPosterState
-from src.ai_model.used_llm import LLM
+from src.ai_model.used_llm import LLM_reversed
 from src.database.database import get_session
 from src.database.models.table import PostPrompt, Publication
 from src.logging.logging_config import logging
@@ -28,7 +28,7 @@ check_prompt = ChatPromptTemplate.from_messages(
 
                 ### Output Format:
                 Return ONLY a valid list of booleans (e.g., [true, false, false, true]). 
-                - The array length MUST exactly match the number of items in `tech_news_to_check`.
+                - The array length MUST exactly match the number of items in `tech_news_to_check`, I'll provide the number of items of `tech_news_to_check` which is the length of the output list in `tech_news_to_check_length`.
                 - Each boolean corresponds positionally to the item at the exact same index in `tech_news_to_check`:
                 - `true` if the item has already been posted (duplicate).
                 - `false` if it is new and has never been posted before.
@@ -37,6 +37,7 @@ check_prompt = ChatPromptTemplate.from_messages(
         ),
         ("human", "{previous_post}"),
         ("human", "{tech_news_to_check}"),
+        ("human", "{tech_news_to_check_length}"),
     ]
 )
 
@@ -47,7 +48,7 @@ class CheckFormat(BaseModel):
     )
 
 
-check_model = LLM.with_structured_output(CheckFormat).with_retry(
+check_model = LLM_reversed.with_structured_output(CheckFormat).with_retry(
     retry_if_exception_type=(ValidationError,),
     stop_after_attempt=3,
 )
@@ -69,6 +70,7 @@ def check_if_posted_before(state: ActuPosterState) -> dict:
                 {
                     "previous_post": previous_post,
                     "tech_news_to_check": tech_news_to_check,
+                    "tech_news_to_check_length": len(tech_news_to_check),
                 }
             )
             if isinstance(checking_result, CheckFormat) and (
